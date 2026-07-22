@@ -27,9 +27,9 @@ Methods I'm happy to supervise:
 - statistical analysis, both frequentist and Bayesian
 
 
-# Resources for supervisees
+### Resources for supervisees
 
-### Managing your literature
+#### Managing your literature
 
 - A blog post on [organising notes on academic literature using a synthesis matrix](https://elizabethpankratz.github.io/posts/01-phd-litreview/) which I wrote during my PhD.
 - UoE guidance on [reference management tools](https://edinburgh-uk.libguides.com/referencing).
@@ -50,12 +50,12 @@ Methods I'm happy to supervise:
 <!-- - Coming soon: How to structure academic writing using principles from storytelling (blog post) -->
 
 
-### Reporting results
+#### Reporting your results
 
 - [How to report a linear modelling analysis](https://uoepsy.github.io/dapr2/2627/flashcards/resources/reporting-lm.html){target="_blank"} (a checklist I wrote for the course Data Analysis for Psychology in R 2)
 
 
-### Finding your writerly voice
+#### Finding your writerly voice
 
 - I like to reread these books every couple years:
   - [Style: Toward Clarity and Grace](https://www.goodreads.com/book/show/246853.Style) by Joseph M. Williams (1990)
@@ -63,7 +63,7 @@ Methods I'm happy to supervise:
 - Coming soon: A walkthrough of my favourite way to plan, draft, and revise a piece of writing (blog post)
 
 
-# Previous supervisees
+## Previous supervisees
 
 ### Undergraduate
 

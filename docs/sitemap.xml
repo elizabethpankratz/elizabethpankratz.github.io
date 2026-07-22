@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://elizabethpankratz.github.io/blog.html</loc>
-    <lastmod>2024-04-08T15:55:05.344Z</lastmod>
+    <lastmod>2026-07-22T06:38:43.012Z</lastmod>
   </url>
   <url>
     <loc>https://elizabethpankratz.github.io/index.html</loc>
@@ -50,11 +50,11 @@
   </url>
   <url>
     <loc>https://elizabethpankratz.github.io/supervision.html</loc>
-    <lastmod>2026-07-21T08:01:49.376Z</lastmod>
+    <lastmod>2026-07-22T06:39:50.201Z</lastmod>
   </url>
   <url>
     <loc>https://elizabethpankratz.github.io/research.html</loc>
-    <lastmod>2026-07-21T07:45:34.022Z</lastmod>
+    <lastmod>2026-07-22T06:37:29.769Z</lastmod>
   </url>
   <url>
     <loc>https://elizabethpankratz.github.io/posts/08-dapr3-teams/index.html</loc>
@@ -71,5 +71,9 @@
   <url>
     <loc>https://elizabethpankratz.github.io/posts/10-power/index.html</loc>
     <lastmod>2026-03-13T10:49:31.949Z</lastmod>
+  </url>
+  <url>
+    <loc>https://elizabethpankratz.github.io/Blog.html</loc>
+    <lastmod>2026-07-22T06:38:59.543Z</lastmod>
   </url>
 </urlset>
