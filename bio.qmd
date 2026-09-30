@@ -4,10 +4,10 @@ lightbox: true
 ---
 
 I grew up in Canada on [Treaty 6 territory](https://en.wikipedia.org/wiki/Numbered_Treaties){target="_blank"}.
-My postsecondary journey began with a year living in beautiful Nelson, BC, on the traditional unceded territory of the [Ktunaxa Nation](https://www.ktunaxa.org){target="_blank"}, to study [textile arts](https://selkirk.ca/programs/arts-technology/textile-arts-certificate){target="_blank"}.
+My postsecondary journey began with a year living in beautiful Nelson, BC, on the traditional unceded territory of the [Ktunaxa Nation](https://www.ktunaxa.org){target="_blank"}, to study textile arts at the now-closed Kootenay School of the Arts.
 Then I went on to pursue another love: language.
 
-I completed a [BA (Hons.) in Linguistics & German Language and Literature](https://www.ualberta.ca/en/linguistics/index.html){target="_blank"} at the University of Alberta, then I moved to Germany for an [MA in Linguistics](https://www.linguistik.hu-berlin.de/en/standardseite-en){target="_blank"} at the Humboldt-Universität zu Berlin and an [MSc in Cognitive Systems: Language, Learning, and Reasoning](https://www.uni-potsdam.de/en/studium/what-to-study/master/cognitive-systems){target="_blank"} at the Universität Potsdam.
+I completed a [BA (Hons.) in Linguistics & German Language and Literature](https://www.ualberta.ca/en/linguistics/index.html){target="_blank"} at the University of Alberta, then I moved to Germany for an [MA in Linguistics](https://www.linguistik.hu-berlin.de/en/standardseite-en){target="_blank"} at the Humboldt-Universität zu Berlin followed by an [MSc in Cognitive Systems: Language, Learning, and Reasoning](https://www.uni-potsdam.de/en/studium/what-to-study/master/cognitive-systems){target="_blank"} at the Universität Potsdam.
 
 
 ::: {layout-ncol=2}
