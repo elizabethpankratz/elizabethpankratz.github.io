@@ -27,7 +27,7 @@ My PhD research was funded by the [Scottish Graduate School of Social Science](h
 
 ### Book chapters
 
-<span style="color:green;">{{< iconify academicons open-access-square >}}</span> **Pankratz, E.,** (2026). [The case for skills-based assessment in introductory programming courses](https://teaching-programming.github.io/book/C38_skills-based-assessment.html) *Teaching Programming across Disciplines* (1st ed.). 
+<span style="color:green;">{{< iconify academicons open-access-square >}}</span> **Pankratz, E.,** (2026). [Developing a skills-based framework for assessments in programming courses](https://teaching-programming.github.io/book/C38_skills-based-assessment.html) *Teaching Programming across Disciplines* (1st ed.). 
 
 
 ### Journal papers
