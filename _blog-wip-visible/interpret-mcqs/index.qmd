@@ -1,0 +1,107 @@
+---
+title: "Interpreting data from multiple choice questions"
+date: "2026-12-17"
+categories: [Teaching, Exam design, Resources]
+image: "litreview2.png"
+---
+
+Most educators in higher ed never look at their multiple choice questions (MCQs) again after they know whether students answered right or wrong.
+But we can learn a lot more from our MCQ data.
+
+My mom, Laura Pankratz, has spent her career in assessment and exam design.
+This blog post synthesises what I've learned from her about test theory and how we can use MCQ data to learn more about our exams and about our students.
+
+
+## Discriminating between students
+
+What follows is all based on a key assumption: **A test item is good if students who do have the skills we're testing get the item right *and* students who don't have the skills we're testing get the item wrong.**
+In other words, what makes an item good is whether it can successfully discriminate between our "top students" and our "bottom students".
+
+Now, it seems to me that the whole reason that we want to discriminate "top students" from "bottom students" is because our institutions require us to rank our students with respect to one another based on how well they all play the academic game.
+This idea is so profoundly damaging.
+Trust, community, and vulnerability (crucial for learning) cannot thrive when students are competing with one another for gold stars while also being punished for making mistakes (which, again, are crucial for learning).
+
+OK.
+That was my little soapbox about this whole premise (for some not-so-little soapboxes, check out [Stommel, 2023](https://hybridpedagogy.org/undoing-the-grade/?ref=jessestommel.com){target="_blank"} and [Clark & Talbert, 2023](https://www.taylorfrancis.com/books/mono/10.4324/9781003445043/grading-growth-linda-nilson-david-clark-robert-talbert){target="_blank"} and [Nilson & Zakrajsek, 2023](https://www.wiley.com/en-gb/shop/general-introductory-education/teaching-at-its-best-a-research-based-resource-for-college-instructors-5th-edition-p-9781119860228){target="_blank"}).
+In my ideal world, marks and all the injustices that come with them would not exist, and our role as educators would be to help students overcome their fears and make mistakes and explore and learn and grow ... 
+radical, I know ...
+but especially in the current climate of "safeguarding assessments against AI", it seems like exams are here to stay.
+So since we're stuck with them, we might as well know how to use them for what good they can do.
+
+
+## What MCQ data can tell us
+
+Student responses to MCQ questions give us loads of information that most of us never use.
+For example:
+
+- MCQ data can tell us about **which questions are good and worth reusing** (for the above definition of "good") and which questions are bad and should just be thrown away.
+- MCQ data can tell us **what misconceptions are common among our students**—information that is actually pedagogically useful because, if we act on it, we can be more effective teachers.
+
+<br>
+
+In what follows, I'm going to outline two different ways we can look at the data from a given MCQ item and what each of them can tell us.
+
+1. [Corrected point-biserial correlations](#cor)
+2. [Response distributions for "top" and "bottom" students](#dist)
+
+
+## Corrected point-biserial correlation {#cor}
+
+This measure indicates how well a given item discriminates between students, and we can use it to decide whether the item is worth retaining in future assessments or whether it's better thrown away.
+
+
+### The concept
+
+The basic idea behind this measure is that we're correlating students' total test scores with their outcome for the given question (0 if they got it wrong, 1 if they got it right).
+That correlation is the point-biserial correlation ([Wikipedia](https://en.wikipedia.org/wiki/Point-biserial_correlation_coefficient){target="_blank"}).
+In this version, each individual item contributes to the total score, and this will boost the correlation slightly in a way that we don't want.
+So, we "correct" the total test score by removing the given item's contribution.
+Then we correlate that corrected test score with the outcomes for the given question.
+
+The result is a correlation coefficient which can range between –1 and 1.
+
+- If it's negative:
+  - The weaker students get the item right more often than the stronger students do.
+  - The question should not be reused in future exams.
+  - In fact, the question messes with the rest of the stats, so it should be removed from all your current analyses as well. Get rid of it, re-calculate the test scores and the corrected correlation, and use the updated numbers.
+- If it's zero:
+  - This item is fully unrelated to how well people do on the rest of the test.
+  - The question should not be reused in future exams.
+- If it's positive:
+  - The stronger students get the item right more often than the weaker students do.
+  - The question can be reused in future exams (optional: as long as the correlation is above your preferred threshold (Laura mentions 0.3)).
+
+
+### Illustration in R
+
+I'll illustrate with some simulated MCQ data in the format that we get from our exams.
+
+The secret: this measure is just Pearson's correlation applied to a binary outcome, so once the data is properly wrangled, we can literally just use `cor()`!
+
+```{r}
+# TODO
+```
+
+```{r}
+n_students <- 15
+set.seed(1)
+
+# generate test scores
+# correct the test scores
+# use corrected test scores as prob for generating response score
+# drop corrected test scores
+# show data
+
+rbinom(n_students, size = 1, prob = 0.5)
+```
+
+
+
+
+
+## Response distributions for "top" and "bottom" students {#dist}
+
+For the purpose of this approach, we define the "top students" as those whose z-scored test scores are greater than 1, and we define the "bottom" students as those whose z-scored test scores are less than –1.
+
+
+
