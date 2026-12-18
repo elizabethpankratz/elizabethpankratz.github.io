@@ -8,7 +8,7 @@
 
 <meta name="dcterms.date" content="2026-12-17">
 
-<title>Interpreting data from multiple choice questions</title>
+<title>Use MCQ response data to improve your teaching</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Interpreting data from multiple choice questions</h1>
+<h1 class="title">Use MCQ response data to improve your teaching</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Teaching</div>
     <div class="quarto-category">Exam design</div>
@@ -112,65 +112,189 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Most educators in higher ed never look at their multiple choice questions (MCQs) again after they know whether students answered right or wrong. But we can learn a lot more from our MCQ data.</p>
-<p>My mom, Laura Pankratz, has spent her career in assessment and exam design. This blog post synthesises what I’ve learned from her about test theory and how we can use MCQ data to learn more about our exams and about our students.</p>
-<section id="discriminating-between-students" class="level2">
-<h2 class="anchored" data-anchor-id="discriminating-between-students">Discriminating between students</h2>
-<p>What follows is all based on a key assumption: <strong>A test item is good if students who do have the skills we’re testing get the item right <em>and</em> students who don’t have the skills we’re testing get the item wrong.</strong> In other words, what makes an item good is whether it can successfully discriminate between our “good students” and our “bad students”.</p>
-<p>Now, it seems to me that the whole reason that we want to discriminate “good students” from “bad students” is because our institutions require us to rank our students with respect to one another based on how well they all play the academic game. This idea is so profoundly damaging. Trust, community, and vulnerability (crucial for learning) cannot thrive when students are competing with one another for gold stars while also being punished for making mistakes (which, again, are crucial for learning).</p>
-<p>OK. That was my little soapbox about this whole premise (for some not-so-little soapboxes, check out <a href="https://hybridpedagogy.org/undoing-the-grade/?ref=jessestommel.com" target="_blank">Stommel, 2023</a> and <a href="https://www.taylorfrancis.com/books/mono/10.4324/9781003445043/grading-growth-linda-nilson-david-clark-robert-talbert" target="_blank">Clark &amp; Talbert, 2023</a> and <a href="https://www.wiley.com/en-gb/shop/general-introductory-education/teaching-at-its-best-a-research-based-resource-for-college-instructors-5th-edition-p-9781119860228" target="_blank">Nilson &amp; Zakrajsek, 2023</a>). In my ideal world, marks and all the injustices that come with them would not exist, and our role as educators would be to help students overcome their fears and make mistakes and explore and learn and grow … radical, I know … but especially in the current climate of “safeguarding assessments against AI”, it seems like exams are here to stay. So since we’re stuck with them, we might as well know how to use them for what good they can do.</p>
-</section>
-<section id="what-mcq-data-can-tell-us" class="level2">
-<h2 class="anchored" data-anchor-id="what-mcq-data-can-tell-us">What MCQ data can tell us</h2>
-<p>Student responses to MCQ questions give us loads of information that most of us never use. For example:</p>
-<ul>
-<li>MCQ data can tell us about <strong>which questions are good and worth reusing</strong> (for the above definition of “good”) and which questions are bad and should just be thrown away.</li>
-<li>MCQ data can tell us <strong>what misconceptions are common among our students</strong>—information that is actually pedagogically useful because, if we act on it, we can be more effective teachers.</li>
-</ul>
-<p><br></p>
-<p>In what follows, I’m going to outline two different ways we can look at the data from a given MCQ item and what each of them can tell us.</p>
+<p>My mom, Laura Pankratz, has spent her career in education and exam design. This blog post is based on what I’ve learned from her.</p>
+<p>Here’s the key idea: If we have written our MCQ items thoughtfully and well (more on how to do that in a future post), then <strong>MCQ response data can reveal what misconception our students hold.</strong> And knowing what misconceptions are out there is half the battle toward helping students overcome them.</p>
+<p>In what follows, I’m going to outline a process for getting this information from a given MCQ item. Specifically, we are going to extract two subsets of our data:</p>
 <ol type="1">
-<li><a href="#cor">Corrected point-biserial correlations</a></li>
-<li><a href="#dist">Response distributions for “top” and “bottom” students</a></li>
+<li>all the responses to this item from the high-scoring students, and</li>
+<li>all the responses to this item from the low-scoring students.</li>
 </ol>
+<p>And we’re going to compare how those two groups of students respond to the given item. I’ll show a bunch of examples below, but first I want to talk about how we find those two groups of students.</p>
+<section id="identifying-high--and-low-scoring-students" class="level2">
+<h2 class="anchored" data-anchor-id="identifying-high--and-low-scoring-students">Identifying high- and low-scoring students</h2>
+<p>There are a couple reasonable ways to do this; both are based on students’ total mark on the given test.</p>
+<p>First, the approach that Laura and her colleagues have used. The high-scoring group contains students whose z-scored test scores are greater than 1, and the low-scoring group contains students whose z-scored test scores are less than –1. In other words, the high-scoring group</p>
+<p>However, z-scores assume that the data being z-scored is normally distributed (panel A below), and that about 16% of the data falls in each tail. But more often, test scores are left-skewed (for example, panel B below). Because of the asymmetry of the distribution, the group of high-scoring students will be larger than the group of low-scoring students.</p>
+<p>[TODO patchworked distribs with highlighted areas]</p>
+<p>If it’s important to you that the groups have the same size—it would be important to me, because then I’m drawing my conclusions based on equal quantities of information in each group—then here’s the second approach. The high-scoring group contains students with the top, say, 15% of total test scores, and the low-scoring group contains students with the bottom 15% of total test scores. (I say 15% because it’s close to the theoretical 16% of marks in each tail of the normal distribution that the z-score criterion produces.)</p>
+<p>However you want to come up with your groups of high-scoring and low-scoring students, I’ll assume that you’ve got them and that you can look at the responses from each group to a given MCQ item.</p>
 </section>
-<section id="cor" class="level2">
-<h2 class="anchored" data-anchor-id="cor">Corrected point-biserial correlation</h2>
-<p>This measure indicates how well a given item discriminates between students, and we can use it to decide whether the item is worth retaining in future assessments or whether it’s better thrown away.</p>
-<section id="the-concept" class="level3">
-<h3 class="anchored" data-anchor-id="the-concept">The concept</h3>
-<p>The basic idea behind this measure is that we’re correlating students’ total test scores with their outcome for the given question (0 if they got it wrong, 1 if they got it right). That correlation is the point-biserial correlation (<a href="https://en.wikipedia.org/wiki/Point-biserial_correlation_coefficient" target="_blank">Wikipedia</a>). In this version, each individual item contributes to the total score, and this will boost the correlation slightly in a way that we don’t want. So, we “correct” the total test score by removing the given item’s contribution. Then we correlate that corrected test score with the outcomes for the given question.</p>
-<p>The result is a correlation coefficient which can range between –1 and 1.</p>
-<ul>
-<li>If it’s negative:
-<ul>
-<li>The weaker students get the item right more often than the stronger students do.</li>
-<li>The question should not be reused in future exams.</li>
-<li>In fact, the question messes with the rest of the stats, so it should be removed from all your current analyses as well. Get rid of it, re-calculate the test scores and the corrected correlation, and use the updated numbers.</li>
-</ul></li>
-<li>If it’s zero:
-<ul>
-<li>This item is fully unrelated to how well people do on the rest of the test.</li>
-<li>The question should not be reused in future exams.</li>
-</ul></li>
-<li>If it’s positive:
-<ul>
-<li>The stronger students get the item right more often than the weaker students do.</li>
-<li>The question can be reused in future exams (optional: as long as the correlation is above your preferred threshold (Laura mentions 0.3)).</li>
-</ul></li>
-</ul>
-</section>
-<section id="illustration-in-r" class="level3">
-<h3 class="anchored" data-anchor-id="illustration-in-r">Illustration in R</h3>
-<p>I’ll illustrate with some simulated MCQ data that looks like the kind of data that we get from our exams.</p>
-<p>The secret: this measure is just Pearson’s correlation applied to a binary outcome, so once the data is properly wrangled, we can literally just use <code>cor()</code>!</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="reading-mcq-response-distributions" class="level2">
+<h2 class="anchored" data-anchor-id="reading-mcq-response-distributions">Reading MCQ response distributions</h2>
+<p>When I was talking with my mom about these ideas, I drew a bunch of example response distributions and asked her to tell me about what we would conclude from each one if we saw it in real life.</p>
+<p>For the examples that follow, the MCQ item has one target (the answer we want students to choose) and three alternatives (the answers we don’t want students to choose). Assume that the target response in all of these examples is A.</p>
+<section id="example-1" class="level3">
+<h3 class="anchored" data-anchor-id="example-1">Example 1</h3>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>make_plot <span class="ot">&lt;-</span> <span class="cf">function</span>(df){</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  df <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> choice, <span class="at">y =</span> percent, <span class="at">fill =</span> resptype)) <span class="sc">+</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> group, <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">scales =</span> <span class="st">'free'</span>) <span class="sc">+</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="st">''</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> <span class="st">'Proportion responses'</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">fill =</span> <span class="st">''</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">'#2B8654'</span>, <span class="st">'#7BAFEF'</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>mcq <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">group =</span> <span class="fu">c</span>(</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rep</span>(<span class="st">'High-scoring students'</span>, <span class="dv">4</span>),</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rep</span>(<span class="st">'Low-scoring students'</span>, <span class="dv">4</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">choice =</span> <span class="fu">rep</span>(<span class="fu">c</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]), <span class="dv">2</span>),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">resptype =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(<span class="st">'target'</span>, <span class="st">'alternatives'</span>, <span class="st">'alternatives'</span>, <span class="st">'alternatives'</span>), <span class="dv">2</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  ), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">'target'</span>, <span class="st">'alternatives'</span>))</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>) </span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>mcq <span class="sc">|&gt;</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent =</span> <span class="fu">c</span>(</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">70</span>, .<span class="dv">10</span>, .<span class="dv">10</span>, .<span class="dv">10</span>,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">10</span>, .<span class="dv">10</span>, .<span class="dv">70</span>, .<span class="dv">10</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> <span class="fu">make_plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>High-scoring students</strong> prefer the target response most of the time. This means that the way you taught the idea tested by this item has landed for the students who are on top of things.</p>
+<p><strong>Low-scoring students</strong> are drawn to one of the alternative responses, here, response C. This pattern means that C contains some miscomprehension that they are particularly attracted by. When many low-scoring students are attracted by one specific incorrect response, we have a chance to adjust our teaching to help students overcome the misunderstanding that drew them to C.</p>
+<p>Laura says that ideally, the high-performing students would choose the alternative responses even less. So in a perfect world, the response distribution would look a bit more like this:</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mcq <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent =</span> <span class="fu">c</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">94</span>, .<span class="dv">02</span>, .<span class="dv">02</span>, .<span class="dv">02</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">10</span>, .<span class="dv">10</span>, .<span class="dv">70</span>, .<span class="dv">10</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> <span class="fu">make_plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="576"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
+<section id="example-2" class="level3">
+<h3 class="anchored" data-anchor-id="example-2">Example 2</h3>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mcq <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent =</span> <span class="fu">c</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">10</span>, .<span class="dv">10</span>, .<span class="dv">70</span>, .<span class="dv">10</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">70</span>, .<span class="dv">10</span>, .<span class="dv">10</span>, .<span class="dv">10</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> <span class="fu">make_plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>High-scoring students</strong> see something in the alternative response C. This pattern might mean that something’s up with the item itself (maybe response C is one of those “technically true” kinds of answers, and the top students think it’s a trick question). It could also tell you that the way you taught the idea in the target response A is not as clear as you intended, or else they would have gotten it. You might streamline or simplify or focus that material.</p>
+<p><strong>Low-scoring students</strong> do not notice or are not taken in by the red herring of C. In this case, their likely more simplistic understanding led them past whatever nuance is distracting the high-scoring students.</p>
+<p>Laura says a more realistic plot in this scenario might be the following, where what attracts the high-scoring students to C also attracts some of the low-scoring students:</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mcq <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent =</span> <span class="fu">c</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">10</span>, .<span class="dv">10</span>, .<span class="dv">70</span>, .<span class="dv">10</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">70</span>, .<span class="dv">05</span>, .<span class="dv">20</span>, .<span class="dv">05</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> <span class="fu">make_plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
-<section id="dist" class="level2">
-<h2 class="anchored" data-anchor-id="dist">Response distributions for “top” and “bottom” students</h2>
-<p>lorem</p>
+<section id="example-3" class="level3">
+<h3 class="anchored" data-anchor-id="example-3">Example 3</h3>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mcq <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent =</span> <span class="fu">c</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">85</span>, .<span class="dv">05</span>, .<span class="dv">05</span>, .<span class="dv">05</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">25</span>, .<span class="dv">25</span>, .<span class="dv">25</span>, .<span class="dv">25</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> <span class="fu">make_plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Laura says that this is a great question from a discrimination perspective (where the goal is to statistically distinguish high-scoring students from the low-scoring students … more on this idea in a future post too). But pedagogically, it gives you basically no information.</p>
+<p>Like in Example 1, <strong>high-scoring students</strong> are doing what we want to see. So we know that whatever we’re already doing is working for them.</p>
+<p><strong>Low-scoring students</strong> are fully adrift. There’s no single misunderstanding that draws them to any of the given responses: they are just guessing. This pattern tells you nothing about how to change your teaching tomorrow.</p>
+</section>
+<section id="example-4" class="level3">
+<h3 class="anchored" data-anchor-id="example-4">Example 4</h3>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>mcq <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent =</span> <span class="fu">c</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">25</span>, .<span class="dv">25</span>, .<span class="dv">25</span>, .<span class="dv">25</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>      .<span class="dv">85</span>, .<span class="dv">05</span>, .<span class="dv">05</span>, .<span class="dv">05</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> <span class="fu">make_plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>An item like this may contain some nuances in the alternative responses that make them appear correct (kind of like in Example 2). <strong>High-scoring students</strong> are getting tangled in those nuances and second-guessing themselves. They are overthinking things. On the other hand, <strong>low-scoring students</strong> answer more simplistically and don’t get tangled up in the nuance (also kind of like in Example 2).</p>
+<p>There’s also not much we can learn, pedagogically speaking, from this response distribution. Rather, this pattern is a sign that the item needs to be substantially reworked (or more realistically, thrown out altogether and replaced).</p>
+</section>
 </section>
 
 </main>

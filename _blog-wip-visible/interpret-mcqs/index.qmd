@@ -1,107 +1,222 @@
 ---
-title: "Interpreting data from multiple choice questions"
+title: "Use MCQ response data to improve your teaching"
 date: "2026-12-17"
 categories: [Teaching, Exam design, Resources]
 image: "litreview2.png"
 ---
 
+```{r setup, include=F}
+library(tidyverse)
+
+theme_set(theme_bw())
+theme_update(
+  text = element_text(family = "Fira Sans", size = 16),
+  panel.grid = element_blank(),
+  strip.background = element_blank(),
+  strip.text = element_text(family = 'Fira Sans', size = 16, hjust = 0)
+)
+```
+
 Most educators in higher ed never look at their multiple choice questions (MCQs) again after they know whether students answered right or wrong.
 But we can learn a lot more from our MCQ data.
 
-My mom, Laura Pankratz, has spent her career in assessment and exam design.
-This blog post synthesises what I've learned from her about test theory and how we can use MCQ data to learn more about our exams and about our students.
+My mom, Laura Pankratz, has spent her career in education and exam design.
+This blog post is based on what I've learned from her.
+
+Here's the key idea: If we have written our MCQ items thoughtfully and well (more on how to do that in a future post), then **MCQ response data can tell us what students know and what they don't know.**
+
+This blog post contains lots of examples about how we can reason about MCQ response data.
+I'll start with examples that do tell us about what students know and don't know, and how we might take that information and use it to improve our teaching.
+I'll also talk about some examples of MCQ response data that *don't* tell us anything useful about our students.
+If we run MCQ questions that yield those kinds of response patterns, then we need to throw out those questions and write better ones.
+
+For a given MCQ item, this whole process begins by extracting two subsets of data:
+
+1. all the responses to this item from the high-scoring students, and
+1. all the responses to this item from the low-scoring students.
+
+So first: how do we find those two groups of students?
 
 
-## Discriminating between students
+## Identifying high- and low-scoring students
 
-What follows is all based on a key assumption: **A test item is good if students who do have the skills we're testing get the item right *and* students who don't have the skills we're testing get the item wrong.**
-In other words, what makes an item good is whether it can successfully discriminate between our "top students" and our "bottom students".
+There are a couple reasonable ways to do this; both are based on students' total mark on the given test.
 
-Now, it seems to me that the whole reason that we want to discriminate "top students" from "bottom students" is because our institutions require us to rank our students with respect to one another based on how well they all play the academic game.
-This idea is so profoundly damaging.
-Trust, community, and vulnerability (crucial for learning) cannot thrive when students are competing with one another for gold stars while also being punished for making mistakes (which, again, are crucial for learning).
+First, the approach that Laura and her colleagues have used.
+The high-scoring group contains students whose z-scored test scores are greater than 1, and the low-scoring group contains students whose z-scored test scores are less than –1.
+In other words, the high-scoring group 
 
-OK.
-That was my little soapbox about this whole premise (for some not-so-little soapboxes, check out [Stommel, 2023](https://hybridpedagogy.org/undoing-the-grade/?ref=jessestommel.com){target="_blank"} and [Clark & Talbert, 2023](https://www.taylorfrancis.com/books/mono/10.4324/9781003445043/grading-growth-linda-nilson-david-clark-robert-talbert){target="_blank"} and [Nilson & Zakrajsek, 2023](https://www.wiley.com/en-gb/shop/general-introductory-education/teaching-at-its-best-a-research-based-resource-for-college-instructors-5th-edition-p-9781119860228){target="_blank"}).
-In my ideal world, marks and all the injustices that come with them would not exist, and our role as educators would be to help students overcome their fears and make mistakes and explore and learn and grow ... 
-radical, I know ...
-but especially in the current climate of "safeguarding assessments against AI", it seems like exams are here to stay.
-So since we're stuck with them, we might as well know how to use them for what good they can do.
+However, z-scores assume that the data being z-scored is normally distributed (panel A below), and that about 16% of the data falls in each tail.
+But more often, test scores are left-skewed (for example, panel B below).
+Because of the asymmetry of the distribution, the group of high-scoring students will be larger than the group of low-scoring students.
 
+[TODO patchworked distribs with highlighted areas]
 
-## What MCQ data can tell us
+If it's important to you that the groups have the same size—it would be important to me, because then I'm drawing my conclusions based on equal quantities of information in each group—then here's the second approach.
+The high-scoring group contains students with the top, say, 15% of total test scores, and the low-scoring group contains students with the bottom 15% of total test scores.
+(I say 15% because it's close to the theoretical 16% of marks in each tail of the normal distribution that the z-score criterion produces.)
 
-Student responses to MCQ questions give us loads of information that most of us never use.
-For example:
-
-- MCQ data can tell us about **which questions are good and worth reusing** (for the above definition of "good") and which questions are bad and should just be thrown away.
-- MCQ data can tell us **what misconceptions are common among our students**—information that is actually pedagogically useful because, if we act on it, we can be more effective teachers.
-
-<br>
-
-In what follows, I'm going to outline two different ways we can look at the data from a given MCQ item and what each of them can tell us.
-
-1. [Corrected point-biserial correlations](#cor)
-2. [Response distributions for "top" and "bottom" students](#dist)
+However you want to come up with your groups of high-scoring and low-scoring students, I'll assume that you've got them and that you can look at the responses from each group to a given MCQ item.
 
 
-## Corrected point-biserial correlation {#cor}
+## Pedagogically interesting response distributions
 
-This measure indicates how well a given item discriminates between students, and we can use it to decide whether the item is worth retaining in future assessments or whether it's better thrown away.
+When I was talking with my mom about these ideas, I drew a bunch of example response distributions and asked her to tell me about what we would conclude from each one if we saw it in real life.
 
-
-### The concept
-
-The basic idea behind this measure is that we're correlating students' total test scores with their outcome for the given question (0 if they got it wrong, 1 if they got it right).
-That correlation is the point-biserial correlation ([Wikipedia](https://en.wikipedia.org/wiki/Point-biserial_correlation_coefficient){target="_blank"}).
-In this version, each individual item contributes to the total score, and this will boost the correlation slightly in a way that we don't want.
-So, we "correct" the total test score by removing the given item's contribution.
-Then we correlate that corrected test score with the outcomes for the given question.
-
-The result is a correlation coefficient which can range between –1 and 1.
-
-- If it's negative:
-  - The weaker students get the item right more often than the stronger students do.
-  - The question should not be reused in future exams.
-  - In fact, the question messes with the rest of the stats, so it should be removed from all your current analyses as well. Get rid of it, re-calculate the test scores and the corrected correlation, and use the updated numbers.
-- If it's zero:
-  - This item is fully unrelated to how well people do on the rest of the test.
-  - The question should not be reused in future exams.
-- If it's positive:
-  - The stronger students get the item right more often than the weaker students do.
-  - The question can be reused in future exams (optional: as long as the correlation is above your preferred threshold (Laura mentions 0.3)).
+I'll start with two examples that illustrate the kind of reasoning we can do based on response distributions.
+The MCQ item has one target (the answer we want students to choose) and three alternatives (the answers we don't want students to choose), and the target response is always A.
 
 
-### Illustration in R
+### Example 1
 
-I'll illustrate with some simulated MCQ data in the format that we get from our exams.
+```{r fig.width = 6, fig.height = 4, fig.align = 'center'}
+#| code-fold: true
+make_plot <- function(df){
+  df |>
+    ggplot(aes(x = choice, y = percent, fill = resptype)) +
+    geom_col() +
+    facet_wrap(~ group, nrow = 2, scales = 'free') +
+    ylim(0, 1) +
+    labs(
+      x = '',
+      y = 'Proportion responses',
+      fill = ''
+    ) +
+    scale_fill_manual(values = c('#2B8654', '#7BAFEF'))
+}
 
-The secret: this measure is just Pearson's correlation applied to a binary outcome, so once the data is properly wrangled, we can literally just use `cor()`!
+mcq <- tibble(
+  group = c(
+    rep('High-scoring students', 4),
+    rep('Low-scoring students', 4)
+  ),
+  choice = rep(c(LETTERS[1:4]), 2),
+  resptype = factor(rep(
+    c('target', 'alternatives', 'alternatives', 'alternatives'), 2
+  ), levels = c('target', 'alternatives'))
+) 
 
-```{r}
-# TODO
+mcq |>
+  mutate(
+    percent = c(
+      .70, .10, .10, .10,
+      .10, .10, .70, .10
+    )
+  ) |> make_plot()
 ```
 
-```{r}
-n_students <- 15
-set.seed(1)
+**High-scoring students** prefer the target response most of the time.
+This means that the way you taught the idea tested by this item has landed for the students who are on top of things.
 
-# generate test scores
-# correct the test scores
-# use corrected test scores as prob for generating response score
-# drop corrected test scores
-# show data
+**Low-scoring students** are drawn to one of the alternative responses, here, response C.
+This pattern means that C contains some miscomprehension that they are particularly attracted by.
+When many low-scoring students are attracted by one specific incorrect response, we have a chance to adjust our teaching to help students overcome the misunderstanding that drew them to C.
+  
+Laura says that ideally, the high-performing students would choose the alternative responses even less.
+So in a perfect world, the response distribution would look a bit more like this:
 
-rbinom(n_students, size = 1, prob = 0.5)
+```{r fig.width = 6, fig.height = 4, fig.align = 'center'}
+#| code-fold: true
+mcq |>
+  mutate(
+    percent = c(
+      .94, .02, .02, .02,
+      .10, .10, .70, .10
+    )
+  ) |> make_plot()
 ```
 
 
 
 
 
-## Response distributions for "top" and "bottom" students {#dist}
+### Example 2
 
-For the purpose of this approach, we define the "top students" as those whose z-scored test scores are greater than 1, and we define the "bottom" students as those whose z-scored test scores are less than –1.
+```{r fig.width = 6, fig.height = 4, fig.align = 'center'}
+#| code-fold: true
+mcq |>
+  mutate(
+    percent = c(
+      .10, .10, .70, .10,
+      .70, .10, .10, .10
+    )
+  ) |> make_plot()
+```
+
+**High-scoring students** see something in the alternative response C.
+This pattern might mean that something's up with the item itself (maybe response C is one of those "technically true" kinds of answers, and the top students think it's a trick question).
+It could also tell you that the way you taught the idea in the target response A is not as clear as you intended, or else they would have gotten it.
+You might streamline or simplify or focus that material.
+
+**Low-scoring students** do not notice or are not taken in by the red herring of C.
+In this case, their likely more simplistic understanding led them past whatever nuance is distracting the high-scoring students.
+
+Laura says a more realistic plot in this scenario might be the following, where what attracts the high-scoring students to C also attracts some of the low-scoring students:
+
+```{r fig.width = 6, fig.height = 4, fig.align = 'center'}
+#| code-fold: true
+
+mcq |>
+  mutate(
+    percent = c(
+      .10, .10, .70, .10,
+      .70, .05, .20, .05
+    )
+  ) |> make_plot()
+```
+
+
+## Pedagogically uninformative response distributions
+
+### Example 3
+
+```{r fig.width = 6, fig.height = 4, fig.align = 'center'}
+#| code-fold: true
+mcq |>
+  mutate(
+    percent = c(
+      .85, .05, .05, .05,
+      .25, .25, .25, .25
+    )
+  ) |> make_plot()
+```
+
+Laura says that this is a great question from a discrimination perspective (where the goal for high-scoring students to get the question right and low-scoring students to get the question wrong ... more on this idea in a future post too).
+But pedagogically, it gives you basically no information.
+
+Like in Example 1, **high-scoring students** are doing what we want to see.
+So we know that whatever we're already doing is working for them.
+
+**Low-scoring students** are fully adrift.
+There's no single misunderstanding that draws them to any of the given responses: they are just guessing.
+This pattern tells you nothing about how to change your teaching tomorrow.
+
+
+
+
+
+
+
+### Example 4
+
+```{r fig.width = 6, fig.height = 4, fig.align = 'center'}
+#| code-fold: true
+mcq |>
+  mutate(
+    percent = c(
+      .25, .25, .25, .25,
+      .85, .05, .05, .05
+    )
+  ) |> make_plot()
+```
+
+An item like this may contain some nuances in the alternative responses that make them appear correct (kind of like in Example 2).
+**High-scoring students** are getting tangled in those nuances and second-guessing themselves.
+They are overthinking things.
+On the other hand, **low-scoring students** answer more simplistically and don't get tangled up in the nuance (also kind of like in Example 2).
+
+There's also not much we can learn, pedagogically speaking, from this response distribution.
+Rather, this pattern is a sign that the item needs to be substantially reworked (or more realistically, thrown out altogether and replaced).
 
 
 
